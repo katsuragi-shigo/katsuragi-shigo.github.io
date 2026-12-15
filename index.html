@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#245b45">
+<meta name="description" content="かつらぎ町の地域の魅力・道路・森林状況を記録する関係者向け地域情報マップ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<title>かつらぎ町 地域情報マップ</title>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">FIELD MAP</div><h1>かつらぎ町 地域情報マップ</h1></div>
+  <span id="modeBadge" class="badge">ローカル試用モード</span>
+</header>
+<main>
+  <section class="toolbar">
+    <button id="locateBtn" class="secondary">◎ 現在地</button>
+    <button id="newBtn" class="primary">＋ 現場を登録</button>
+    <button id="exportBtn" class="secondary">データ書き出し</button>
+    <label class="secondary import-label">データ読み込み<input id="importFile" type="file" accept="application/json"></label>
+  </section>
+  <section class="stats">
+    <div><strong id="totalCount">0</strong><span>登録件数</span></div>
+    <div><strong id="riskCount">0</strong><span>道路・森林</span></div>
+    <div><strong id="openCount">0</strong><span>未対応</span></div>
+  </section>
+  <section class="layout">
+    <div class="map-wrap">
+      <div class="map-heading"><h2>調査マップ</h2><span>地図をタップして登録位置を指定できます</span></div>
+      <div id="map" aria-label="かつらぎ町の地図"></div>
+      <div class="map-legend">
+        <span><i class="dot green"></i>魅力</span><span><i class="dot blue"></i>地域資源</span>
+        <span><i class="dot orange"></i>道路</span><span><i class="dot red"></i>森林・危険</span>
+      </div>
+    </div>
+    <aside class="records">
+      <div class="records-head"><h2>登録情報</h2><span id="shownCount">0件</span></div>
+      <input id="search" class="search" placeholder="現場名・メモで検索">
+      <div class="filters">
+        <select id="categoryFilter" aria-label="分類で絞り込み">
+          <option value="">すべての分類</option><option>地域の魅力</option><option>地域資源</option><option>道路・危険箇所</option><option>森林</option>
+        </select>
+        <select id="statusFilter" aria-label="対応状況で絞り込み">
+          <option value="">すべての状況</option><option>未対応</option><option>対応中</option><option>報告済み</option><option>完了</option>
+        </select>
+      </div>
+      <div id="recordList" class="record-list"><div class="empty">まだ記録がありません。<br>「現場を登録」から追加してください。</div></div>
+    </aside>
+  </section>
+</main>
+
+<dialog id="recordDialog">
+<form id="recordForm" method="dialog">
+  <div class="dialog-head"><div><div class="eyebrow">NEW FIELD NOTE</div><h2 id="dialogTitle">現場情報を登録</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="閉じる">×</button></div>
+  <input type="hidden" id="recordId">
+  <div class="form-grid">
+    <label>現場名・タイトル<input id="title" required maxlength="100" placeholder="例：林道の倒木、展望スポット"></label>
+    <label>分類<select id="category"><option>地域の魅力</option><option>地域資源</option><option>道路・危険箇所</option><option>森林</option></select></label>
+    <label>地区<select id="area"><option>かつらぎ町全域</option><option>町北部・紀の川沿い</option><option>町南部・山間地域</option><option>天野地区</option><option>四郷地区</option><option>花園地区</option><option>その他</option></select></label>
+    <label>対応状況<select id="status"><option>未対応</option><option>対応中</option><option>報告済み</option><option>完了</option></select></label>
+    <label>危険度<select id="severity"><option value="該当なし">該当なし</option><option>低</option><option>中</option><option>高</option><option>緊急</option></select></label>
+    <label>発見日時<input id="observedAt" type="datetime-local"></label>
+    <label class="full">位置情報 <div class="coords"><input id="lat" type="number" step="any" placeholder="緯度"><input id="lng" type="number" step="any" placeholder="経度"><button type="button" id="gpsBtn" class="secondary">GPS取得</button></div><small>地図をクリックするか、GPS取得で設定できます。</small></label>
+    <label class="full">写真（複数選択可）<input id="photos" type="file" accept="image/*" multiple capture="environment"><small>写真はこの端末内に保存されます。共有運用にはクラウド設定が必要です。</small></label>
+    <label class="full">メモ・現場の状況<textarea id="memo" rows="4" maxlength="3000" placeholder="状況、目印、通行への影響、対応内容など"></textarea></label>
+  </div>
+  <div class="dialog-actions"><button type="button" id="cancelBtn" class="secondary">キャンセル</button><button type="submit" class="primary">保存する</button></div>
+</form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer>試用版 v0.2 ・ 関係者限定運用にする前に、認証・クラウド保存・アクセス権限の設定が必要です。</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
